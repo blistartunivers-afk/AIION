@@ -13,6 +13,17 @@ permissions:
   contents: read
 
 jobs:
+  audit-regressions:
+    name: Audit regressions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Test SARIF validation
+        run: python3 scripts/test_check_sarif.py
+
   test:
     name: Python ${{ matrix.python-version }} — pytest
     runs-on: ubuntu-latest
